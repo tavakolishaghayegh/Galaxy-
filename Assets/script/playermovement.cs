@@ -1,23 +1,31 @@
+using System.Runtime.Serialization;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class playermovement : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
+    [SerializeField] float controlSpeed=10f;
+    Vector2 movement;
+    
+   
+    
     void Update()
+  {
+    ProcessTranslation();
+  }
+
+  
+
+  public void OnMove(InputValue value)
     {
+        movement=(value.Get<Vector2>());
         
     }
-    public void OnMove(InputValue value)
-    {
-        Debug.Log(value.Get<Vector2>());
-        
-    }
+    private void ProcessTranslation()
+  {
+    float xoffset = movement.x * controlSpeed * Time.deltaTime;
+    float yoffset = movement.y * controlSpeed * Time.deltaTime;
+    transform.localPosition = new Vector3(transform.localPosition.x + xoffset, transform.localPosition.y + yoffset, 0f);
+  }
 }
