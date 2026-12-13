@@ -6,6 +6,8 @@ using UnityEngine.InputSystem;
 public class playermovement : MonoBehaviour
 {
     [SerializeField] float controlSpeed=10f;
+    [SerializeField] float xClampRange=5f;
+     [SerializeField] float YClampRange=5f;
     Vector2 movement;
     
    
@@ -25,7 +27,12 @@ public class playermovement : MonoBehaviour
     private void ProcessTranslation()
   {
     float xoffset = movement.x * controlSpeed * Time.deltaTime;
+    float rawXPos=transform.localPosition.x + xoffset;
+    float clampedXPos=Mathf.Clamp(rawXPos,-xClampRange,xClampRange);
+    
     float yoffset = movement.y * controlSpeed * Time.deltaTime;
-    transform.localPosition = new Vector3(transform.localPosition.x + xoffset, transform.localPosition.y + yoffset, 0f);
+    float  rawYPos= transform.localPosition.y + yoffset;
+    float clampedYPos=Mathf.Clamp(rawYPos,-YClampRange,YClampRange);
+    transform.localPosition = new Vector3(clampedXPos,clampedYPos, 0f);
   }
 }
