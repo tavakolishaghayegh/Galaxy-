@@ -10,6 +10,7 @@ public class playermovement : MonoBehaviour
     [SerializeField] float xClampRange=5f;
     [SerializeField] float YClampRange=5f;
      [SerializeField] float controlRollFactor=20f;
+      [SerializeField] float rotationSpeed=10f;
     Vector2 movement;
     
    
@@ -42,6 +43,6 @@ public class playermovement : MonoBehaviour
     {
         quaternion targetRotation=Quaternion.Euler(0f,0f,-controlRollFactor*movement.x);
 
-        transform.localRotation=targetRotation;
+        transform.localRotation=Quaternion.Lerp(transform.localRotation,targetRotation,rotationSpeed*Time.deltaTime);
     }
 }
