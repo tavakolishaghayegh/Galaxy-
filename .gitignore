@@ -38,3 +38,5 @@ Build Outputs
 *.app
 *.exe
 *.zip
+ # Imported Assets (anywhere inside Assets)
+[Aa]ssets/**/[Ii][Mm][Pp][Oo][Rr][Tt][Ee][Dd] [Aa][Ss][Ss][Ee][Tt][Ss]/
