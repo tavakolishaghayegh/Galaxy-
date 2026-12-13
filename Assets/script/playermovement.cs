@@ -1,4 +1,5 @@
 using System.Runtime.Serialization;
+using Unity.Mathematics;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -7,7 +8,8 @@ public class playermovement : MonoBehaviour
 {
     [SerializeField] float controlSpeed=10f;
     [SerializeField] float xClampRange=5f;
-     [SerializeField] float YClampRange=5f;
+    [SerializeField] float YClampRange=5f;
+     [SerializeField] float controlRollFactor=20f;
     Vector2 movement;
     
    
@@ -15,6 +17,7 @@ public class playermovement : MonoBehaviour
     void Update()
   {
     ProcessTranslation();
+    ProcessRotatiqn();
   }
 
   
@@ -35,4 +38,10 @@ public class playermovement : MonoBehaviour
     float clampedYPos=Mathf.Clamp(rawYPos,-YClampRange,YClampRange);
     transform.localPosition = new Vector3(clampedXPos,clampedYPos, 0f);
   }
+  void ProcessRotatiqn()
+    {
+        quaternion targetRotation=Quaternion.Euler(0f,0f,-controlRollFactor*movement.x);
+
+        transform.localRotation=targetRotation;
+    }
 }

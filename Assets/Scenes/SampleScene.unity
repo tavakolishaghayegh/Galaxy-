@@ -570,6 +570,10 @@ PrefabInstance:
       propertyPath: xClampRange
       value: 11
       objectReference: {fileID: 0}
+    - target: {fileID: 1149521056140302611, guid: 0f213845499634c69a4e556ddcd561a2, type: 3}
+      propertyPath: controlRollFactor
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 1493434040093772967, guid: 0f213845499634c69a4e556ddcd561a2, type: 3}
       propertyPath: m_LocalPosition.x
       value: 167
