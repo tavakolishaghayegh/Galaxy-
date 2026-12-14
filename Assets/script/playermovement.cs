@@ -9,8 +9,9 @@ public class playermovement : MonoBehaviour
     [SerializeField] float controlSpeed=10f;
     [SerializeField] float xClampRange=5f;
     [SerializeField] float YClampRange=5f;
-     [SerializeField] float controlRollFactor=20f;
-      [SerializeField] float rotationSpeed=10f;
+    [SerializeField] float controlRollFactor=20f;
+    [SerializeField] float rotationSpeed=10f;
+    [SerializeField] float controlPitchFactor=20f;
     Vector2 movement;
     
    
@@ -41,7 +42,9 @@ public class playermovement : MonoBehaviour
   }
   void ProcessRotatiqn()
     {
-        quaternion targetRotation=Quaternion.Euler(0f,0f,-controlRollFactor*movement.x);
+        float Pitch=-controlPitchFactor*movement.y;
+        float Roll=-controlRollFactor*movement.x;
+        quaternion targetRotation=Quaternion.Euler(Pitch,0f,Roll);
 
         transform.localRotation=Quaternion.Lerp(transform.localRotation,targetRotation,rotationSpeed*Time.deltaTime);
     }
