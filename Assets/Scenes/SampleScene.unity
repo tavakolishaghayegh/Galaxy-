@@ -800,7 +800,7 @@ ParticleSystem:
     rateOverTime:
       serializedVersion: 3
       minMaxState: 0
-      scalar: 50
+      scalar: 5
       minScalar: 10
       maxCurve:
         serializedVersion: 2
@@ -2946,8 +2946,29 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2992930187248678412, guid: 0f213845499634c69a4e556ddcd561a2, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1199663251}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4031017851481608289, guid: 0f213845499634c69a4e556ddcd561a2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7200629181054809712}
   m_SourcePrefab: {fileID: 100100000, guid: 0f213845499634c69a4e556ddcd561a2, type: 3}
+--- !u!1 &7200629181054809711 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4031017851481608289, guid: 0f213845499634c69a4e556ddcd561a2, type: 3}
+  m_PrefabInstance: {fileID: 7200629181054809710}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7200629181054809712
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7200629181054809711}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c66fcbcdeb7ee4ab19a511deb3655ed4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::playerweapon
+  laser: {fileID: 1199663250}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
