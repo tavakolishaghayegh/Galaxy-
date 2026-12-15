@@ -4,11 +4,18 @@ using UnityEngine.InputSystem;
 public class playerweapon : MonoBehaviour
 {
     [SerializeField] GameObject[] lasers;
+    [SerializeField] RectTransform crosshair;
     bool isFiring=false;
+
+    private void Start() {
+        Cursor.visible=false;
+        
+    }
 
   void Update()
   {
     ProcessFiring();
+    movecrosshair();
   }
   public void OnFire(InputValue value)
     {
@@ -24,6 +31,12 @@ public class playerweapon : MonoBehaviour
         emmissionModule.enabled=isFiring; 
         
        }  
+    }
+
+    void movecrosshair()
+    {
+        crosshair.position=Mouse.current.position.ReadValue();
+        
     }
   
     
