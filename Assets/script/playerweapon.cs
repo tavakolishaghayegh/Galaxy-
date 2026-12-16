@@ -5,6 +5,8 @@ public class playerweapon : MonoBehaviour
 {
     [SerializeField] GameObject[] lasers;
     [SerializeField] RectTransform crosshair;
+     [SerializeField] Transform targetPoint;
+     [SerializeField] float targetDistance=100f;
     bool isFiring=false;
 
     private void Start() {
@@ -16,6 +18,7 @@ public class playerweapon : MonoBehaviour
   {
     ProcessFiring();
     movecrosshair();
+    MoveTargetPoint();
   }
   public void OnFire(InputValue value)
     {
@@ -37,6 +40,12 @@ public class playerweapon : MonoBehaviour
     {
         crosshair.position=Mouse.current.position.ReadValue();
         
+    }
+    void MoveTargetPoint()
+    {
+        Vector2 mousePosition = Mouse.current.position.ReadValue();
+        Vector3 targetPointPosition=new Vector3(mousePosition.x,mousePosition.y,targetDistance);
+        targetPoint.position=Camera.main.ScreenToWorldPoint(targetPointPosition);
     }
   
     
