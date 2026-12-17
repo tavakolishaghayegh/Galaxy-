@@ -2,10 +2,12 @@ using UnityEngine;
 
 public class CollisionHandler : MonoBehaviour
 { 
+    [SerializeField] GameObject destroyedVFX;
     
     void OnTriggerEnter(Collider other) 
     {
-        Debug.Log("hit" + other.name);
+        Instantiate(destroyedVFX, transform.position,Quaternion.identity);
+        Destroy(gameObject);
 
         
     }
