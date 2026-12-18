@@ -372,6 +372,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2502109608165800534, guid: be13909235c1744ec933f223d2c4086b, type: 3}
+      propertyPath: hitpoints
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2502109608165800534, guid: be13909235c1744ec933f223d2c4086b, type: 3}
+      propertyPath: scoreValue
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 5096667675940931288, guid: be13909235c1744ec933f223d2c4086b, type: 3}
       propertyPath: m_Name
       value: enemy 5
@@ -432,6 +440,10 @@ PrefabInstance:
     - target: {fileID: 2502109608165800534, guid: df07f92de526746e6b9b045b4ff90ca5, type: 3}
       propertyPath: hitpoints
       value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2502109608165800534, guid: df07f92de526746e6b9b045b4ff90ca5, type: 3}
+      propertyPath: scoreValue
+      value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 5096667675940931288, guid: df07f92de526746e6b9b045b4ff90ca5, type: 3}
       propertyPath: m_Name
@@ -710,6 +722,50 @@ Animator:
   m_CorrespondingSourceObject: {fileID: 8794695745514332501, guid: 0f213845499634c69a4e556ddcd561a2, type: 3}
   m_PrefabInstance: {fileID: 7200629181054809710}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1668317049
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1668317051}
+  - component: {fileID: 1668317050}
+  m_Layer: 0
+  m_Name: scoreboard
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1668317050
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1668317049}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68dc82952c42a4e399b660cf5b12220c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Scoreboard
+--- !u!4 &1668317051
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1668317049}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 262.06125, y: 160.302, z: 257.6598}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1761690445
 GameObject:
   m_ObjectHideFlags: 0
@@ -1041,6 +1097,10 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2502109608165800534, guid: 7e54328db2d8d493099347b612966b93, type: 3}
+      propertyPath: hitpoints
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 5096667675940931288, guid: 7e54328db2d8d493099347b612966b93, type: 3}
       propertyPath: m_Name
       value: enemy 2
@@ -1129,7 +1189,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1015182327953535868, guid: 0f213845499634c69a4e556ddcd561a2, type: 3}
       propertyPath: m_Enabled
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1015182327953535868, guid: 0f213845499634c69a4e556ddcd561a2, type: 3}
       propertyPath: destroyedVFX
@@ -1203,6 +1263,10 @@ PrefabInstance:
       propertyPath: crosshair
       value: 
       objectReference: {fileID: 787116255}
+    - target: {fileID: 5176037251990279841, guid: 0f213845499634c69a4e556ddcd561a2, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8284618355343169029, guid: 0f213845499634c69a4e556ddcd561a2, type: 3}
       propertyPath: m_Name
       value: Player Rig
@@ -1294,3 +1358,4 @@ SceneRoots:
   - {fileID: 609520668}
   - {fileID: 1896907237}
   - {fileID: 430628277}
+  - {fileID: 1668317051}
